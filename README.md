@@ -72,6 +72,21 @@ Open [http://localhost:3000](http://localhost:3000)
 
 > **Note:** Without `STRIPE_SECRET_KEY`, the page runs in demo mode and shows a friendly message when the donate button is clicked.
 
+### 5. Deploy to Vercel
+
+This project is configured to run out-of-the-box on Vercel as a frontend SPA + Express backend serverless app:
+
+1. Install the Vercel CLI:
+   ```bash
+   npm install -g vercel
+   ```
+2. Run the deployment command:
+   ```bash
+   vercel --prod
+   ```
+3. Add your `STRIPE_SECRET_KEY` and other credentials in the Vercel Dashboard under **Project Settings > Environment Variables**.
+
+
 ## Project Structure
 
 ```
