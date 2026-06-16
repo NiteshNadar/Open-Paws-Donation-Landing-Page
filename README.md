@@ -51,23 +51,17 @@ PORT=3000
 
 ### 3. Development
 
-Run the Vite dev server (frontend with hot reload):
+Run the unified development server (which runs both the Vite frontend with Hot Module Replacement and the Express API on a single port):
 
 ```bash
 npm run dev
 ```
 
-In a separate terminal, run the Express API server (for Stripe):
-
-```bash
-npm run api
-```
-
-Open [http://localhost:5173](http://localhost:5173)
+Open [http://localhost:3000](http://localhost:3000)
 
 ### 4. Production
 
-Build and serve from Express:
+Build and start the server:
 
 ```bash
 npm run build

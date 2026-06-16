@@ -11,6 +11,7 @@ const siteUrl = process.env.SITE_URL || `http://localhost:${port}`;
 const currency = (process.env.STRIPE_CURRENCY || 'usd').toLowerCase();
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
+const isProd = process.env.NODE_ENV === 'production';
 
 app.use(express.json());
 app.use((error, req, res, next) => {
@@ -20,7 +21,6 @@ app.use((error, req, res, next) => {
 
   next(error);
 });
-app.use(express.static(path.join(__dirname, 'dist')));
 
 app.post('/api/create-checkout-session', async (req, res) => {
   if (!stripe) {
@@ -98,9 +98,19 @@ app.get('/api/checkout-session/:sessionId', async (req, res) => {
   }
 });
 
-app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
-});
+if (!isProd) {
+  const { createServer } = await import('vite');
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: 'spa'
+  });
+  app.use(vite.middlewares);
+} else {
+  app.use(express.static(path.join(__dirname, 'dist')));
+  app.get(/.*/, (req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  });
+}
 
 app.listen(port, () => {
   console.log(`Donation page running at http://localhost:${port}`);

@@ -5,9 +5,8 @@
   "description": "A polished donation landing page with Stripe Checkout integration.",
   "type": "module",
   "scripts": {
-    "api": "node server.js",
     "build": "vite build",
-    "dev": "vite --host 0.0.0.0",
+    "dev": "node server.js",
     "preview": "vite preview --host 0.0.0.0",
     "start": "node server.js"
   },
