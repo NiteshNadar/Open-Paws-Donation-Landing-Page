@@ -42,6 +42,10 @@ app.post('/api/create-checkout-session', async (req, res) => {
   const unitAmount = Math.round(amount * 100);
   const isMonthly = frequency === 'monthly';
 
+  const protocol = req.headers['x-forwarded-proto'] || req.protocol;
+  const host = req.headers.host;
+  const currentSiteUrl = process.env.SITE_URL || `${protocol}://${host}`;
+
   try {
     const session = await stripe.checkout.sessions.create({
       mode: isMonthly ? 'subscription' : 'payment',
@@ -68,8 +72,8 @@ app.post('/api/create-checkout-session', async (req, res) => {
       },
       allow_promotion_codes: true,
       billing_address_collection: 'auto',
-      success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl}/cancel`
+      success_url: `${currentSiteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${currentSiteUrl}/cancel`
     });
 
     res.json({ url: session.url });
@@ -105,13 +109,17 @@ if (!isProd) {
     appType: 'spa'
   });
   app.use(vite.middlewares);
-} else {
+} else if (!process.env.VERCEL) {
   app.use(express.static(path.join(__dirname, 'dist')));
   app.get(/.*/, (req, res) => {
     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
   });
 }
 
-app.listen(port, () => {
-  console.log(`Donation page running at http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Donation page running at http://localhost:${port}`);
+  });
+}
+
+export default app;

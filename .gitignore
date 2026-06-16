@@ -24,3 +24,5 @@ yarn-error.log*
 .codex/
 .impeccable/
 .gemini/
+
+.vercel
